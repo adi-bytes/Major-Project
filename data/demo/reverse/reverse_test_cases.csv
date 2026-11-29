@@ -1,0 +1,7 @@
+test_id,name,noise_pct,true_wf_eV,true_T_K,recovered_wf_eV,recovered_T_K,wf_error_eV,t_error_K,wf_uncertainty_eV,t_uncertainty_K,mae_decades,rmse_decades,status,warnings,solver_time_ms
+REV-01,Held-Out Clean I-V Curve (Preset B),0.0,5.05,380.0,5.0499,379.95,0.0001,0.05,0.003,3.0,0.0001,0.0002,met,none,1650.9
+REV-02,Laboratory Scale 1% Multiplicative Noise,1.0,5.08,350.0,5.0802,350.06,0.0002,0.06,0.003,3.0,0.0027,0.0033,met,none,1145.3
+REV-03,Challenging 5% Experimental Noise,5.0,5.12,400.0,5.1186,400.34,0.0014,0.34,0.003,3.0,0.0215,0.0262,met,none,1342.9
+REV-04,Low Schottky Barrier / High-Conduction Variant,0.0,5.01,330.0,5.0098,329.85,0.0002,0.15,0.003,3.0,0.0004,0.0006,met,none,885.5
+REV-05,High-Temperature / Elevated-Leakage Variant,0.0,5.15,460.0,5.1499,459.91,0.0001,0.09,0.003,3.0,0.0002,0.0003,met,none,1784.5
+REV-06,Dataset Boundary & Sensitivity Warning Demonstration,0.0,4.992,302.0,4.992,301.99,0.0,0.01,0.003,3.0,0.0001,0.0001,met,"Recovered WF (4.992 eV) is near dataset boundary [4.99, 5.19] eV.; Recovered temperature (302.0 K) is near dataset boundary [300, 500] K.",1676.7

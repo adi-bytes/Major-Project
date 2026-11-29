@@ -1,0 +1,7 @@
+test_id,name,method,target_v_br_V,target_ron_sp_mohm_cm2,target_vo_V,target_ss_mV_dec,target_ion_4V_A,tolerance_pct,top_candidate_archetype,verdict,synth_WF_eV,synth_t_D_um,synth_N_net_cm3,synth_d_um,achieved_v_br_V,achieved_ron_sp_mohm_cm2,achieved_bfom_mw_cm2,elapsed_time_s
+DSG-01,1.2 kV Power Rectifier (EV Fast-Charging DC-DC),nsga2,1200.0,10.0,1.0,100.0,0.08,10,Balanced Compromise,met,4.9974,5.94,4.909e+16,485.0,1591.5,0.39,8388.0,0.13
+DSG-02,600 V Ultra-Low Loss Diode (Switch-Mode Power Supply),nsga2,600.0,3.5,0.65,85.0,0.12,10,Balanced Compromise,met,4.9951,5.32,3.68e+16,499.9,1657.0,0.44,7602.1,0.15
+DSG-03,2.5 kV Heavy-Duty Diode (Renewable Grid / HVDC Inverter),nsga2,2500.0,25.0,1.2,120.0,0.05,10,Balanced Compromise,met,4.9914,14.69,1.484e+16,493.5,4427.5,2.71,7929.7,0.13
+DSG-04,Algorithm Comparison: 256-Start Sobol + Adam on 1.2 kV Target,gradient,1200.0,10.0,1.0,100.0,0.08,10,Balanced Compromise,met,5.1007,8.65,3.711e+16,448.5,2203.8,0.71,8341.3,2.89
+DSG-05,Aggressive Specification (Compromise Verdict Demonstration),gradient,1150.0,0.18,0.7,85.0,0.1,10,Balanced Compromise,compromise,4.99,3.0,5.012e+16,350.7,995.3,0.19,6629.5,0.11
+DSG-06,Physically Infeasible Target (Rejection & Warning Demonstration),nsga2,4800.0,1.5,0.5,70.0,1.0,5,Balanced Compromise,infeasible,4.99,9.21,2.957e+16,500.0,2548.0,0.92,8353.6,0.18

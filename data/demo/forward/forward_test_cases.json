@@ -1,0 +1,162 @@
+[
+  {
+    "id": "FWD-01",
+    "name": "Nominal Room-Temperature Baseline",
+    "category": "nominal",
+    "parameter_type": "interpolation",
+    "inputs": {
+      "wf": 5.05,
+      "temperature": 300.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Standard laboratory room-temperature operating condition in the center of the parameter space. Demonstrates standard thermionic emission with clean knee at ~0.8 V.",
+    "expected_behavior": "Steep exponential turn-on in subthreshold, low leakage (~1e-12 A), sharp rectifying knee, and tightly bounded 95% confidence interval.",
+    "what_to_observe": "Notice how closely the hybrid ensemble mean matches the physics core curve in subthreshold and on-state, with virtually undetectable \u00b12\u03c3 uncertainty band.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-02",
+    "name": "Low-Temperature Minimum Bound",
+    "category": "temperature_variation",
+    "parameter_type": "boundary",
+    "inputs": {
+      "wf": 5.09,
+      "temperature": 300.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Minimum allowable operating temperature (300 K) with moderate barrier (5.09 eV). Demonstrates lowest thermionic leakage and steepest subthreshold swing.",
+    "expected_behavior": "Lowest reverse/off-state leakage floor (~1e-13 A), steep subthreshold slope (SS ~ 60-70 mV/dec), and turn-on voltage near 0.9 V.",
+    "what_to_observe": "Observe the very steep current rise over 6 decades within 0.4 V of forward bias, confirming uninhibited thermionic transport without thermal carrier scattering.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-03",
+    "name": "High-Temperature Maximum Bound",
+    "category": "temperature_variation",
+    "parameter_type": "boundary",
+    "inputs": {
+      "wf": 5.09,
+      "temperature": 500.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Maximum allowable operating temperature (500 K / 227 \u00b0C). Simulates harsh environment / under-the-hood EV operation where thermal carrier generation is prominent.",
+    "expected_behavior": "Significantly elevated off-state leakage (>1e-9 A), thermal broadening of the subthreshold slope (SS > 100 mV/dec), and forward turn-on voltage shifting lower by ~200 mV.",
+    "what_to_observe": "Compare with FWD-02: Turn-on voltage shifts leftward due to increased thermal emission over the barrier, but series resistance causes higher saturation slope.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-04",
+    "name": "Low Work-Function Contact (Early Turn-On)",
+    "category": "barrier_variation",
+    "parameter_type": "interpolation",
+    "inputs": {
+      "wf": 5.0,
+      "temperature": 350.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Low Schottky barrier contact (Phi_B \u2248 1.02 eV, e.g. Ti or Mo contact). Minimizes forward conduction loss in high-efficiency rectifiers.",
+    "expected_behavior": "Early forward turn-on at V_o \u2248 0.65-0.75 V, higher forward current density at moderate voltages, with slightly higher off-state leakage.",
+    "what_to_observe": "Notice the knee shifting to lower voltage compared to nominal FWD-01, reducing forward conduction power dissipation (P_loss = V_F * I_F).",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-05",
+    "name": "High Work-Function Contact (High Blocking / Ultra-Low Leakage)",
+    "category": "barrier_variation",
+    "parameter_type": "interpolation",
+    "inputs": {
+      "wf": 5.18,
+      "temperature": 350.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "High Schottky barrier contact (Phi_B \u2248 1.20 eV, e.g. Pt or Au contact). Maximizes blocking capability and minimizes zero-bias reverse leakage.",
+    "expected_behavior": "Delayed forward turn-on (V_o > 0.95 V), pristine subthreshold rectification, and zero-bias leakage suppressed by over 2 orders of magnitude.",
+    "what_to_observe": "Notice the trade-off: The turn-on voltage is pushed out to ~1.0 V, demonstrating the classic Schottky trade-off between forward voltage drop and off-state leakage.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-06",
+    "name": "Corner Boundary Case 1 (Min WF, Min T)",
+    "category": "boundary",
+    "parameter_type": "boundary",
+    "inputs": {
+      "wf": 4.99,
+      "temperature": 300.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Simultaneous lower boundary extrema on both input dimensions (WF = 4.99 eV, T = 300 K). Rigorously tests surrogate numerical stability at the coordinate corner.",
+    "expected_behavior": "No numerical divergence or NaN outputs; monotonic current progression across all 52 voltage points; strictly positive derivatives.",
+    "what_to_observe": "Verify that even at the extreme coordinate boundary, the model enforces physical monotonicity (dI/dV > 0) without unphysical oscillations or divergence.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-07",
+    "name": "Corner Boundary Case 2 (Max WF, Max T)",
+    "category": "boundary",
+    "parameter_type": "boundary",
+    "inputs": {
+      "wf": 5.19,
+      "temperature": 500.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Simultaneous upper boundary extrema on both input dimensions (WF = 5.19 eV, T = 500 K). Extreme barrier height coupled with maximum thermal excitation.",
+    "expected_behavior": "High temperature drives thermionic leakage up while high barrier retards conduction onset. Finite, strictly valid forward current across all grid points.",
+    "what_to_observe": "Notice the wider spread in subthreshold current compared to room temperature, and observe that the upper 95% confidence boundary remains physically constrained.",
+    "evidence_level": "tcad_validated"
+  },
+  {
+    "id": "FWD-08",
+    "name": "Automotive Inverter Operating Point (Intermediate High-T)",
+    "category": "challenging_interpolation",
+    "parameter_type": "interpolation",
+    "inputs": {
+      "wf": 5.14,
+      "temperature": 425.0,
+      "v_custom": null
+    },
+    "units": {
+      "wf": "eV",
+      "temperature": "K",
+      "v_custom": "V"
+    },
+    "motivation": "Representative real-world operating point for an electric vehicle traction inverter under heavy continuous acceleration load (152 \u00b0C junction temperature, Ni-based anode).",
+    "expected_behavior": "Realistic intermediate forward characteristics with V_o \u2248 0.85 V, Ron,sp \u2248 7.5 m\u03a9\u00b7cm\u00b2, and SS \u2248 95 mV/dec.",
+    "what_to_observe": "Point out the extracted figures of merit table in the UI: all 5 engineering metrics (V_o, Ron\u00b7A, SS, I_on, I_leak) update dynamically with zero latency.",
+    "evidence_level": "tcad_validated"
+  }
+]

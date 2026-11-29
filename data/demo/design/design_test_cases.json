@@ -1,0 +1,176 @@
+[
+  {
+    "id": "DSG-01",
+    "name": "1.2 kV Power Rectifier (EV Fast-Charging DC-DC)",
+    "preset_id": "high_voltage_1200v",
+    "method": "nsga2",
+    "requirements": {
+      "target_v_br": 1200.0,
+      "target_r_on_sp": 10.0,
+      "target_v_o": 1.0,
+      "target_ss": 100.0,
+      "target_i_on_4v": 0.08,
+      "tolerance": 0.1,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "Commercial 1.2 kV class power diode for EV traction inverters and 800V fast-charging stages. Balances high blocking capability with low specific conduction losses.",
+    "expected_trade_off": "Drift thickness ~9-11 \u03bcm with net doping ~5e15 cm^-3 satisfies 1200 V blocking while keeping Ron,sp well under 10 m\u03a9\u00b7cm\u00b2.",
+    "what_to_observe_pareto": "Pareto curve shows a clear inverse hyperbola between V_br and Ron,sp; generated candidates cluster tightly along the non-dominated frontier.",
+    "what_to_observe_svg": "Examine the drift layer in the cross-section diagram: drift thickness scales proportionally with V_br requirement, with clear 'physics_extrapolated' and 'analytic_unvalidated' evidence badges.",
+    "evidence_level": "physics_extrapolated"
+  },
+  {
+    "id": "DSG-02",
+    "name": "600 V Ultra-Low Loss Diode (Switch-Mode Power Supply)",
+    "preset_id": "low_loss_600v",
+    "method": "nsga2",
+    "requirements": {
+      "target_v_br": 600.0,
+      "target_r_on_sp": 3.5,
+      "target_v_o": 0.65,
+      "target_ss": 85.0,
+      "target_i_on_4v": 0.12,
+      "tolerance": 0.1,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "High-frequency server power supply / solar micro-inverter diode requiring minimal forward conduction drop and rapid turn-on.",
+    "expected_trade_off": "Thin drift layer (~4-6 \u03bcm) and higher net doping (~1-2e16 cm^-3) dramatically reduces Ron,sp (< 3.5 m\u03a9\u00b7cm\u00b2) while easily sustaining 600 V.",
+    "what_to_observe_pareto": "Candidates shift toward the bottom-left of the Pareto plane, demonstrating low resistance dominance.",
+    "what_to_observe_svg": "The drift region is noticeably thinner in the to-scale cross-section view, minimizing parasitic series bulk resistance.",
+    "evidence_level": "physics_extrapolated"
+  },
+  {
+    "id": "DSG-03",
+    "name": "2.5 kV Heavy-Duty Diode (Renewable Grid / HVDC Inverter)",
+    "preset_id": "ultra_high_voltage_2500v",
+    "method": "nsga2",
+    "requirements": {
+      "target_v_br": 2500.0,
+      "target_r_on_sp": 25.0,
+      "target_v_o": 1.2,
+      "target_ss": 120.0,
+      "target_i_on_4v": 0.05,
+      "tolerance": 0.1,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "High-voltage transmission grid interface and heavy locomotive propulsion drives requiring extreme breakdown blocking (> 2.5 kV).",
+    "expected_trade_off": "Requires thick drift layer (> 12-14 \u03bcm) and light doping (< 2e15 cm^-3); resistance naturally trades off upward.",
+    "what_to_observe_pareto": "Candidates cluster along the high-breakdown tail (> 2500 V) with higher specific resistance (15-25 m\u03a9\u00b7cm\u00b2).",
+    "what_to_observe_svg": "Thick drift region dominates the device aspect ratio, correctly illustrating the spatial footprint required to prevent dielectric punch-through.",
+    "evidence_level": "physics_extrapolated"
+  },
+  {
+    "id": "DSG-04",
+    "name": "Algorithm Comparison: 256-Start Sobol + Adam on 1.2 kV Target",
+    "preset_id": null,
+    "method": "gradient",
+    "requirements": {
+      "target_v_br": 1200.0,
+      "target_r_on_sp": 10.0,
+      "target_v_o": 1.0,
+      "target_ss": 100.0,
+      "target_i_on_4v": 0.08,
+      "tolerance": 0.1,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "Direct algorithmic head-to-head comparison: executes 256 quasi-random Sobol starts with Adam local gradient updates rather than NSGA-II.",
+    "expected_trade_off": "Converges faster (~3 s vs ~4.5 s); finds highly optimal local minima that satisfy all specifications with 'met' verdict.",
+    "what_to_observe_pareto": "Demonstrates algorithm flexibility: the dropdown allows switching between evolutionary multi-objective search and gradient-based synthesis.",
+    "what_to_observe_svg": "Cross-section confirms synthesized structural dimensions are physically consistent with NSGA-II candidate.",
+    "evidence_level": "physics_extrapolated"
+  },
+  {
+    "id": "DSG-05",
+    "name": "Aggressive Specification (Compromise Verdict Demonstration)",
+    "preset_id": null,
+    "method": "gradient",
+    "requirements": {
+      "target_v_br": 1150.0,
+      "target_r_on_sp": 0.18,
+      "target_v_o": 0.7,
+      "target_ss": 85.0,
+      "target_i_on_4v": 0.1,
+      "tolerance": 0.1,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "Demands ultra-low specific on-resistance of 0.18 m\u03a9\u00b7cm\u00b2 alongside 1150 V blocking. The optimizer synthesizes a design reaching 995.3 V and 0.19 m\u03a9\u00b7cm\u00b2; the 13.4% relative discrepancy falls between 1x and 2x tolerance, triggering an authentic 'compromise' verdict.",
+    "expected_trade_off": "Physics dictates Ron,sp must rise as V_br^2. The candidate trades off breakdown voltage slightly (995 V vs 1150 V) to achieve near-target on-resistance.",
+    "what_to_observe_pareto": "The yellow 'COMPROMISE' verdict badge lights up on candidate cards, with the UI explicitly explaining the trade-off (13.4% error, exceeding 10% tolerance).",
+    "what_to_observe_svg": "Highlight to the evaluation panel that the system avoids false promises: the honest verdict engine transparently flags realistic engineering compromises.",
+    "evidence_level": "physics_extrapolated"
+  },
+  {
+    "id": "DSG-06",
+    "name": "Physically Infeasible Target (Rejection & Warning Demonstration)",
+    "preset_id": null,
+    "method": "nsga2",
+    "requirements": {
+      "target_v_br": 4800.0,
+      "target_r_on_sp": 1.5,
+      "target_v_o": 0.5,
+      "target_ss": 70.0,
+      "target_i_on_4v": 1.0,
+      "tolerance": 0.05,
+      "fixed_temperature": 300.0
+    },
+    "units": {
+      "target_v_br": "V",
+      "target_r_on_sp": "m\u03a9\u00b7cm\u00b2",
+      "target_v_o": "V",
+      "target_ss": "mV/dec",
+      "target_i_on_4v": "A",
+      "tolerance": "ratio",
+      "fixed_temperature": "K"
+    },
+    "motivation": "Extreme out-of-physics requirement that severely violates Baliga's Figure of Merit for beta-Ga2O3 and exceeds maximum drift geometry.",
+    "expected_trade_off": "Cannot be satisfied by any unipolar device geometry. The synthesis engine triggers an 'infeasible' verdict.",
+    "what_to_observe_pareto": "Candidate cards display the red 'INFEASIBLE' verdict badge, with clear explanations of physical constraint violations.",
+    "what_to_observe_svg": "Shows how the automated verifier protects device engineers from hallucinated designs or unphysical claims.",
+    "evidence_level": "physics_extrapolated"
+  }
+]

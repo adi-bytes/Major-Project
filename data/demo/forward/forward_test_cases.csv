@@ -1,0 +1,9 @@
+test_id,name,category,parameter_type,wf_eV,temperature_K,v_o_V,r_on_sp_mohm_cm2,ss_mV_dec,i_on_4V_A,i_leak_0V_A,flags,evidence_level
+FWD-01,Nominal Room-Temperature Baseline,nominal,interpolation,5.05,300.0,0.6206,6.5832,64.08,0.1229642,1.001365e-14,none,tcad_validated
+FWD-02,Low-Temperature Minimum Bound,temperature_variation,boundary,5.09,300.0,0.6617,6.6136,64.56,0.1218298,1.002262e-14,none,tcad_validated
+FWD-03,High-Temperature Maximum Bound,temperature_variation,boundary,5.09,500.0,0.351,9.6874,107.44,0.06829029,1.000334e-14,none,tcad_validated
+FWD-04,Low Work-Function Contact (Early Turn-On),barrier_variation,interpolation,5.0,350.0,0.4937,7.1817,74.74,0.1066541,9.997255e-15,none,tcad_validated
+FWD-05,High Work-Function Contact (High Blocking / Ultra-Low Leakage),barrier_variation,interpolation,5.18,350.0,0.6731,6.8114,74.49,0.1024242,9.99449e-15,none,tcad_validated
+FWD-06,"Corner Boundary Case 1 (Min WF, Min T)",boundary,boundary,4.99,300.0,0.5597,6.5072,63.4,0.1245551,9.999121e-15,none,tcad_validated
+FWD-07,"Corner Boundary Case 2 (Max WF, Max T)",boundary,boundary,5.19,500.0,0.4517,9.7125,107.22,0.06650303,1.000215e-14,none,tcad_validated
+FWD-08,Automotive Inverter Operating Point (Intermediate High-T),challenging_interpolation,interpolation,5.14,425.0,0.5185,8.1429,91.11,0.08282021,9.999407e-15,none,tcad_validated

@@ -1,0 +1,39 @@
+{
+  "project": "PG-SBD Designer \u2013 Physics-Guided Surrogate Modeling and Inverse Design Framework for Power Semiconductor Devices",
+  "reference_device": "Vertical beta-Ga2O3 Schottky Barrier Diode (SBD)",
+  "demonstration_package_version": "1.0.0",
+  "generated_timestamp": "2026-11-29T15:32:34Z",
+  "summary": {
+    "forward_prediction_cases": 8,
+    "reverse_mode_cases": 6,
+    "design_mode_scenarios": 6,
+    "total_test_cases": 20
+  },
+  "directories": {
+    "forward": "data/demo/forward/",
+    "reverse": "data/demo/reverse/",
+    "design": "data/demo/design/",
+    "expected_outputs": "data/demo/expected_outputs/"
+  },
+  "files": [
+    "data/demo/README.md",
+    "data/demo/demo_manifest.json",
+    "data/demo/forward/forward_test_cases.json",
+    "data/demo/forward/forward_test_cases.csv",
+    "data/demo/reverse/reverse_test_cases.json",
+    "data/demo/reverse/reverse_test_cases.csv",
+    "data/demo/reverse/reverse_iv_curves.csv",
+    "data/demo/design/design_test_cases.json",
+    "data/demo/design/design_test_cases.csv",
+    "data/demo/expected_outputs/forward_expected_outputs.json",
+    "data/demo/expected_outputs/reverse_expected_outputs.json",
+    "data/demo/expected_outputs/design_expected_outputs.json",
+    "docs/DEMO_GUIDE.md"
+  ],
+  "evidence_tiers": {
+    "tcad_validated": "Forward predictions within the validated Sentaurus TCAD envelope (WF in [4.99, 5.19] eV, T in [300, 500] K) and Reverse Mode parameter recovery.",
+    "physics_extrapolated": "Tier B Design Mode structural parameters (t_D, N_net, d) evaluated through calibrated physical continuity models.",
+    "analytic_unvalidated": "1-D parallel-plane breakdown voltages calculated via unvalidated impact ionization parameters with assumed 50% termination efficiency."
+  },
+  "verification_status": "All 20 test cases executed against live trained models with 100% finite outputs and zero NaNs."
+}
