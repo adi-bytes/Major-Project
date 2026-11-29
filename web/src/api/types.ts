@@ -72,9 +72,15 @@ export interface NearestTCAD {
   distance: number;
 }
 
+export interface FitResidual {
+  mae_decades: number;
+  rmse_decades: number;
+  objective_loss: number;
+}
+
 export interface ReverseResponse {
   recovered: ParameterRecovery;
-  fit_residual: number;
+  fit_residual: FitResidual;
   reconstructed: PredictResponse;
   nearest_tcad: NearestTCAD;
   warnings: string[];

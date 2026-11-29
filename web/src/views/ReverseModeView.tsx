@@ -31,7 +31,7 @@ function parseCsv(text: string): { v: number[]; i: number[] } | null {
       if (cols.length < 2) continue;
       const vv = parseFloat(cols[0]);
       const ii = parseFloat(cols[1]);
-      if (isFinite(vv) && isFinite(ii) && ii > 0) {
+      if (isFinite(vv) && isFinite(ii) && vv >= 0 && ii > 0) {
         v.push(vv);
         i.push(ii);
       }
@@ -63,7 +63,7 @@ export function ReverseModeView() {
     const parsed = parseCsv(rawText);
     if (!parsed) {
       setParseError(
-        "Could not parse CSV. Expected ≥3 rows of 'voltage,current' (tab/comma/space separated). Current must be > 0."
+        "Could not parse CSV. Expected ≥3 rows of 'voltage,current' (tab/comma/space separated). Voltage must be ≥ 0, current must be > 0."
       );
       return;
     }
@@ -254,7 +254,7 @@ export function ReverseModeView() {
             <div className="mt-3 grid grid-cols-2 md:grid-cols-3 gap-3 text-xs text-gray-400">
               <div>
                 <span className="text-gray-500">Fit residual (log-MAE):</span>{" "}
-                <span className="font-mono text-white">{result.fit_residual.toFixed(4)}</span>
+                <span className="font-mono text-white">{result.fit_residual.mae_decades.toFixed(4)}</span>
               </div>
               <div>
                 <span className="text-gray-500">Nearest TCAD (WF, T):</span>{" "}
